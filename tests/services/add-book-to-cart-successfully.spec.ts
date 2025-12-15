@@ -4,8 +4,6 @@ import { logger } from "../../utils/logger";
 
 
 const { BASE_URL, LOGIN, ADD_TO_CART } = bookcartInfo;
-
-
 const tokenSesion = {
   token: "",
 };
@@ -20,13 +18,8 @@ test.describe.serial("BookCart API", () => {
     });
 
     expect(res.status()).toBe(LOGIN.expectedStatus);
-
     const body = await res.json();
-
-    
     expect(body.token).toBeTruthy();
-
-    
     tokenSesion.token = body.token;
 
     logger.info(`[Precondition OK] User is authenticated -> Login status: ${res.status()}`);
@@ -35,6 +28,7 @@ test.describe.serial("BookCart API", () => {
 
   test("TC-05 – Add a book to the cart using a valid API request", { tag: ['@api', '@integration', '@regression'] }, async ({ request }) => {
     
+    logger.warn('▶️ TC-05: Add a book to the cart using a valid API request');
     expect(tokenSesion.token).toBeTruthy();
 
     logger.info(`[Precondition OK] User is authenticated`);
@@ -42,7 +36,6 @@ test.describe.serial("BookCart API", () => {
 
     
     const url = `${BASE_URL}${ADD_TO_CART.endpoint}/${ADD_TO_CART.userId}/${ADD_TO_CART.bookId}`;
-
     const res = await request.post(url, {
       headers: { Authorization: `Bearer ${tokenSesion.token}` },
     });
@@ -52,8 +45,6 @@ test.describe.serial("BookCart API", () => {
     
     expect(ADD_TO_CART.expectedStatus).toContain(res.status());
     logger.info(`[Expected OK] Successful status code -> received: ${res.status()} (expected: ${ADD_TO_CART.expectedStatus.join(" or ")})`);
-
-    
     const body = await res.json();
     expect(Array.isArray(body)).toBe(true);
 

@@ -4,8 +4,6 @@ import { logger } from "../../utils/logger";
 
 
 const { BASE_URL, LOGIN, ADD_TO_CART_INVALID_BOOKID } = bookcartInfo;
-
-
 const tokenSesion = {
   token: "",
 };
@@ -29,10 +27,11 @@ test.describe.serial("BookCart API - TC-06 Negative", () => {
   });
 
   test("TC-06 – Add a book to the cart using an invalid bookId", { tag: ['@api', '@integration', '@regression'] }, async ({ request }) => {
+    
+    logger.warn('▶️ TC-06: Add a book to the cart using an invalid bookId');
     expect(tokenSesion.token).toBeTruthy();
 
     const url = `${BASE_URL}${ADD_TO_CART_INVALID_BOOKID.endpoint}/${ADD_TO_CART_INVALID_BOOKID.userId}/${ADD_TO_CART_INVALID_BOOKID.invalidBookId}`;
-
     const res = await request.post(url, {
       headers: { Authorization: `Bearer ${tokenSesion.token}` },
     });
