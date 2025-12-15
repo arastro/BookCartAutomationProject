@@ -1,0 +1,27 @@
+{
+  "BASE_URL": "http://localhost:5000",
+
+  "LOGIN": {
+    "endpoint": "/api/Login",
+    "requestBody": {
+      "username": "adminuser",
+      "password": "qwerty"
+    },
+    "expectedStatus": 200
+  },
+
+  "ADD_TO_CART": {
+    "endpoint": "/api/ShoppingCart/AddToCart",
+    "userId": 2,
+    "bookId": 9,
+    "expectedStatus": [200, 201]
+  },
+
+  
+  "ADD_TO_CART_INVALID_BOOKID": {
+    "endpoint": "/api/ShoppingCart/AddToCart",
+    "userId": 2,
+    "invalidBookId": 999999,
+    "expectedStatus": [400, 404]
+  }
+}

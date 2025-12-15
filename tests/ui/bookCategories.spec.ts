@@ -2,7 +2,7 @@ import { test, expect } from '../../fixtures/master-fixture';
 import {logger} from '../../utils/logger';
 
 test.describe('Books categories', () => {
-   test('Select a category with no associated books.', async ({  
+   test('Select a category with no associated books.', { tag: ['@ui', '@smoke'] }, async ({  
     homePage,
     navigateToApp
   }) => {

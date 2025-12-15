@@ -1,0 +1,28 @@
+{
+  "REQRES_API_KEY": "reqres_be2367533bd641f1b090f469c74007ab",
+  "BASE_URL": "https://reqres.in",
+
+  "GET_USERS": {
+    "endpoint": "/api/users",
+    "params": {
+      "page": 2
+    },
+    "expectedStatus": 200,
+    "expectedUser": {
+      "id": 7,
+      "email": "michael.lawson@reqres.in",
+      "first_name": "Michael",
+      "last_name": "Lawson"
+    }
+  },
+
+  "CREATE": {
+    "endpoint": "/api/users",
+    "requestBody": {
+      "name": "morpheus",
+      "job": "leader"
+    },
+    "expectedStatus": 201,
+    "createdAt": ""
+  }
+}

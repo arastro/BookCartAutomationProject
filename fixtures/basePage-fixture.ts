@@ -4,6 +4,9 @@ import { BookDetailsPage } from '../pages/BookDetailsPage';
 import {LoginPage} from '../pages/LoginPage';
 import {RegistrationPage} from '../pages/RegistrationPage';
 import {CartPage} from '../pages/CartPage';
+import {CheckoutPage} from '../pages/CheckoutPage';
+import {OrderConfirmationPage} from '../pages/OrderConfirmationPage';
+
 
 type BookCartFixtures = {
   homePage: BookCartHomePage;
@@ -11,6 +14,8 @@ type BookCartFixtures = {
   loginPage: LoginPage;
   registrationPage: RegistrationPage;
   cartPage:CartPage;
+  checkoutPage:CheckoutPage;
+  orderConfirmationPage:OrderConfirmationPage;
 };
 
 export const test = base.extend<BookCartFixtures> ({
@@ -38,6 +43,16 @@ export const test = base.extend<BookCartFixtures> ({
   cartPage: async ({ page }, use) => {
     const cartPage = new CartPage(page);
     await use(cartPage);
+  },
+
+  checkoutPage: async ({ page }, use) => {
+    const checkoutPage = new CheckoutPage(page);
+    await use(checkoutPage);
+  },
+
+  orderConfirmationPage: async ({ page }, use) => {
+    const orderConfirmationPage = new OrderConfirmationPage(page);
+    await use(orderConfirmationPage);
   }
 
 });

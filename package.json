@@ -4,12 +4,17 @@
   "description": "Playwright automation project with TypeScript",
   "main": "index.js",
   "scripts": {
-    "test": "playwright test",
-    "test:qa": "cross-env ENVIRONMENT=qa playwright test checkout.spec.ts --headed --debug",
+    "test": "cross-env ENVIRONMENT=qa playwright test",
+    "test:headed": "cross-env ENVIRONMENT=qa playwright test --headed",
+    "test:debug": "cross-env ENVIRONMENT=qa playwright test --debug",
+    "test:smoke": "cross-env ENVIRONMENT=qa playwright test --grep @smoke",
+    "test:ui": "cross-env ENVIRONMENT=qa playwright test --grep @ui",
+    "test:api": "cross-env ENVIRONMENT=qa playwright test --grep @api",
+    "test:integration": "cross-env ENVIRONMENT=qa playwright test --grep @integration",
+    "test:regression": "cross-env ENVIRONMENT=qa playwright test --grep @regression",
     "test:prod": "cross-env ENVIRONMENT=production playwright test",
-    "test:headed": "playwright test --headed",
-    "test:ui": "playwright test --ui",
-    "test:debug": "playwright test --debug",
+    "test:prod:headed": "cross-env ENVIRONMENT=production playwright test --headed",
+    "test:prod:smoke": "cross-env ENVIRONMENT=production playwright test --grep @smoke",
     "report": "playwright show-report"
   },
   "keywords": [

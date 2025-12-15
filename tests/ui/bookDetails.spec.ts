@@ -4,7 +4,7 @@ import {logger} from '../../utils/logger';
 
 test.describe('Book search and details navigation', () => {
 
-  test('TC-01: should display book details when searching by valid title', async ({ 
+  test('TC-01: should display book details when searching by valid title', { tag: ['@ui', '@smoke'] }, async ({ 
     page,
     homePage, 
     detailsPage, 

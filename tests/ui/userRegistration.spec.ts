@@ -5,7 +5,7 @@ import {logger} from '../../utils/logger';
 
 test.describe('Validate User Registration', () => {
 
-  test('TC-03: Validate minimum password length at registration', async ({ 
+  test('TC-03: Validate minimum password length at registration', { tag: ['@ui', '@smoke', '@regression'] }, async ({ 
     page,
     homePage, 
     loginPage,
