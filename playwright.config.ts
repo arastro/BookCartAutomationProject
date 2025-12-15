@@ -10,6 +10,11 @@ export default defineConfig({
   workers: 1,
   timeout: 30 * 1000,
   
+  reporter: [
+    ['html', { open: 'never' }],
+    ['list']
+  ],
+  
   use: {
     baseURL: process.env.QA_BASE_URL,
     trace: 'on-first-retry',
@@ -25,10 +30,10 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'] },
     },
 
-    /*{
+    {
       name: 'firefox',
       use: { ...devices['Desktop Firefox'] },
-    },*/
+    }
 
   ],
 });
